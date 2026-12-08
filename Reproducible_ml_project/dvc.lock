@@ -1,0 +1,95 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python src/data_preprocessing.py
+    deps:
+    - path: data/raw/data.csv
+      hash: md5
+      md5: 9cb2bcd4e66b982c4e6664e6eea1ab41
+      size: 526795
+    - path: src/data_preprocessing.py
+      hash: md5
+      md5: 83d3d46c9b1cb6d9f15bb81804e43c44
+      size: 1897
+    params:
+      config/params.yaml:
+        prepare:
+          min_price_per_sqft: 50
+          max_price_per_sqft: 2000
+          location_column: statezip
+          drop_columns:
+          - date
+          - street
+          - country
+          test_size: 0.2
+        seed: 42
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 25c9e6b9d9607b9adb7b6e0b7cb998cf
+      size: 189248
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 1069908a367405ec2aa803f5d18d34f4
+      size: 752328
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 1069908a367405ec2aa803f5d18d34f4
+      size: 752328
+    - path: src/train.py
+      hash: md5
+      md5: 3aa01b6fc3a14a0e67a6d3cc30ef649b
+      size: 3677
+    params:
+      config/params.yaml:
+        seed: 42
+        train:
+          model: gradient_boosting
+          log_target: true
+          random_forest:
+            n_estimators: 300
+            max_depth:
+          gradient_boosting:
+            n_estimators: 200
+            learning_rate: 0.1
+            max_depth: 3
+    outs:
+    - path: models/model.pkl
+      hash: md5
+      md5: 1a08bae44be463d1b65c6f6c4333cbdc
+      size: 274598
+    - path: models/run_id.txt
+      hash: md5
+      md5: 5a26d2eb5ff0d3544c391b485ca73e2b
+      size: 32
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 25c9e6b9d9607b9adb7b6e0b7cb998cf
+      size: 189248
+    - path: models/model.pkl
+      hash: md5
+      md5: 1a08bae44be463d1b65c6f6c4333cbdc
+      size: 274598
+    - path: models/run_id.txt
+      hash: md5
+      md5: 5a26d2eb5ff0d3544c391b485ca73e2b
+      size: 32
+    - path: src/evaluate.py
+      hash: md5
+      md5: cfca3a1f041212ed891b65a5e4fad589
+      size: 2102
+    outs:
+    - path: reports/metrics.json
+      hash: md5
+      md5: 5e99f5e184aa231461ed74ccb9769f14
+      size: 117
+    - path: reports/predicted_vs_actual.png
+      hash: md5
+      md5: 4ebcda5f566a5ba3e7e169549c044875
+      size: 41220

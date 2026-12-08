@@ -1,0 +1,21 @@
+--- Run nginx with host port 8090 mapped to container port 80
+b7602147fd94f063043d09e2fae20c3edcfede4abc2b12edf79612da7b7450ef
+--- The mapping Docker created
+Name: web-port-demo  Ports: 0.0.0.0:8090->80/tcp, [::]:8090->80/tcp
+80/tcp -> 0.0.0.0:8090
+80/tcp -> [::]:8090
+--- Check the welcome page on http://localhost:8090
+<title>Welcome to nginx!</title>
+--- Stop and remove the container
+web-port-demo
+web-port-demo
+--- Port 8090 no longer answers
+Connection refused, as expected
+--- Run it again with a different host port: 8091 -> 80
+36db00f1fd3cbb8ada204d59aebb2be3a681ec46efc7cc7c88f85f76a0cb4da6
+80/tcp -> 0.0.0.0:8091
+80/tcp -> [::]:8091
+--- Check the welcome page on http://localhost:8091
+<title>Welcome to nginx!</title>
+--- Clean up
+web-port-demo

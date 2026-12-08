@@ -1,0 +1,25 @@
+--- Run Python with environment variables from the command line
+Unable to find image 'python:3.12.9-slim' locally
+3.12.9-slim: Pulling from library/python
+Digest: sha256:48a11b7ba705fd53bf15248d1f94d36c39549903c5d59edcfa2f3f84126e7b44
+Status: Downloaded newer image for python:3.12.9-slim
+APP_ENV   = development
+GREETING  = Hello from inside Docker
+MAX_ITEMS = 10 (read as text, turned into a number and doubled)
+NOT_SET   = default value used
+--- Inspect: environment stored in the container configuration
+APP_ENV=development
+GREETING=Hello from inside Docker
+MAX_ITEMS=5
+PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+LANG=C.UTF-8
+GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305
+PYTHON_VERSION=3.12.9
+PYTHON_SHA256=7220835d9f90b37c006e9842a8dff4580aaca4318674f947302b8d28f3f81112
+
+--- Same image, different value
+APP_ENV = production
+--- Variables from a file with --env-file
+testing | Loaded from a file
+--- Clean up
+env-demo

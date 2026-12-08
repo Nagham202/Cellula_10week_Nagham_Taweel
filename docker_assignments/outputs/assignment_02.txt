@@ -1,0 +1,69 @@
+--- Search Docker Hub for nginx
+NAME                              DESCRIPTION                                     STARS     OFFICIAL
+nginx                             Official build of Nginx.                        21444     [OK]
+nginx/nginx-ingress               NGINX and  NGINX Plus Ingress Controllers fo…   124       
+nginx/nginx-prometheus-exporter   NGINX Prometheus Exporter for NGINX and NGIN…   53        
+--- Pull the latest nginx image
+latest: Pulling from library/nginx
+Digest: sha256:6a3df739b6312289e87d70947d900669c1b3087474ece5814b9c01bbf2e6dde3
+Status: Image is up to date for nginx:latest
+docker.io/library/nginx:latest
+--- Images stored locally
+IMAGE                  ID             DISK USAGE   CONTENT SIZE   EXTRA
+docs-chat-api:latest   178583372f48       1.52GB          417MB        
+hello-world:latest     1e4c05b897a7       22.6kB         10.3kB        
+house-price-api:1.0    7bf5b9fb2694        725MB          154MB   U    
+nginx:latest           6a3df739b631        261MB         65.1MB        
+ubuntu:24.04           562111b88caa        141MB         30.9MB   U    
+--- Full inspect output saved to outputs/nginx_inspect.json (      70 lines)
+--- Image ID, creation date, size
+ID: sha256:6a3df739b6312289e87d70947d900669c1b3087474ece5814b9c01bbf2e6dde3
+Created: 2026-11-24T04:18:25.598604787Z
+Size: 258496379 bytes
+--- OS and architecture
+linux/arm64
+--- Exposed ports
+{"80/tcp":{}}
+--- Environment variables
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+NGINX_VERSION=1.31.10
+NJS_VERSION=1.0.2
+NJS_RELEASE=1~trixie
+ACME_VERSION=0.4.2
+PKG_RELEASE=1~trixie
+DYNPKG_RELEASE=1~trixie
+
+--- Entrypoint and default command
+Entrypoint: ["/docker-entrypoint.sh"]
+Cmd: ["nginx","-g","daemon off;"]
+StopSignal: SIGQUIT
+--- Layers
+sha256:1f75ccad0a0d377a87a5f8c58b8a254a5dcfb680fe54cc9cce526208b85968ea
+sha256:9bbd97d6bbcc7f59ab9a44296d2aab7ed959f4040916b4ee9e59fdaf578ec3dc
+sha256:bd914feba77dbdab67789ad0ea4407bd2293c7ec80312c8141db879d23a79f79
+sha256:1180c8059663bd94916dba7fbfb70a22655b9ec670d345ccf77c33a06467b05f
+sha256:b4e1ea8bdc144256da6c67a7f732f1691931b93d7fe3395adba7539e4b0152d7
+sha256:b73736a974d464c3c2c1862375faa86567e48691c5cdac31072950aa168c454c
+sha256:ba6fc2e68b75e36f4e1faa178d10ef6744ceea12ba48a819c2b3c1ca21f5abe0
+
+Number of layers: 7
+--- How each layer was made
+IMAGE          CREATED       CREATED BY                                      SIZE      COMMENT
+6a3df739b631   13 days ago   CMD ["nginx" "-g" "daemon off;"]                0B        buildkit.dockerfile.v0
+<missing>      13 days ago   STOPSIGNAL SIGQUIT                              0B        buildkit.dockerfile.v0
+<missing>      13 days ago   EXPOSE map[80/tcp:{}]                           0B        buildkit.dockerfile.v0
+<missing>      13 days ago   ENTRYPOINT ["/docker-entrypoint.sh"]            0B        buildkit.dockerfile.v0
+<missing>      13 days ago   COPY 30-tune-worker-processes.sh /docker-ent…   16.4kB    buildkit.dockerfile.v0
+<missing>      13 days ago   COPY 20-envsubst-on-templates.sh /docker-ent…   12.3kB    buildkit.dockerfile.v0
+<missing>      13 days ago   COPY 15-local-resolvers.envsh /docker-entryp…   12.3kB    buildkit.dockerfile.v0
+<missing>      13 days ago   COPY 10-listen-on-ipv6-by-default.sh /docker…   12.3kB    buildkit.dockerfile.v0
+<missing>      13 days ago   COPY docker-entrypoint.sh / # buildkit          8.19kB    buildkit.dockerfile.v0
+<missing>      13 days ago   RUN /bin/sh -c set -x     && groupadd --syst…   86.7MB    buildkit.dockerfile.v0
+<missing>      13 days ago   ENV DYNPKG_RELEASE=1~trixie                     0B        buildkit.dockerfile.v0
+<missing>      13 days ago   ENV PKG_RELEASE=1~trixie                        0B        buildkit.dockerfile.v0
+<missing>      13 days ago   ENV ACME_VERSION=0.4.2                          0B        buildkit.dockerfile.v0
+<missing>      13 days ago   ENV NJS_RELEASE=1~trixie                        0B        buildkit.dockerfile.v0
+<missing>      13 days ago   ENV NJS_VERSION=1.0.2                           0B        buildkit.dockerfile.v0
+<missing>      13 days ago   ENV NGINX_VERSION=1.31.10                       0B        buildkit.dockerfile.v0
+<missing>      13 days ago   LABEL maintainer=NGINX Docker Maintainers <d…   0B        buildkit.dockerfile.v0
+<missing>      2 weeks ago   # debian.sh --arch 'arm64' out/ 'trixie' '@1…   110MB     debuerreotype 0.17

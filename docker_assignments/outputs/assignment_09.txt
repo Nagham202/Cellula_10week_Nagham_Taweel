@@ -1,0 +1,71 @@
+--- The Dockerfile
+FROM python:3.12.9-slim
+
+WORKDIR /app
+
+COPY hello.py .
+
+CMD ["python", "hello.py"]
+--- The Python script
+import os
+import platform
+from datetime import datetime
+
+print("Hello from my first Docker image!")
+print(f"Python version: {platform.python_version()}")
+print(f"Running on: {platform.system()} {platform.machine()}")
+print(f"Working directory: {os.getcwd()}")
+print(f"Files here: {sorted(os.listdir('.'))}")
+print(f"Time inside the container: {datetime.now():%Y-%m-%d %H:%M:%S}")
+--- Build the image
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 120B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12.9-slim
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 30B done
+#4 DONE 0.0s
+
+#5 [1/3] FROM docker.io/library/python:3.12.9-slim@sha256:48a11b7ba705fd53bf15248d1f94d36c39549903c5d59edcfa2f3f84126e7b44
+#5 resolve docker.io/library/python:3.12.9-slim@sha256:48a11b7ba705fd53bf15248d1f94d36c39549903c5d59edcfa2f3f84126e7b44 done
+#5 DONE 0.0s
+
+#6 [2/3] WORKDIR /app
+#6 CACHED
+
+#7 [3/3] COPY hello.py .
+#7 CACHED
+
+#8 exporting to image
+#8 exporting layers done
+#8 exporting manifest sha256:f453aedf7784470d9f1142c1146535cd2253a638913d9136e30c3c62efd5b380 done
+#8 exporting config sha256:626fd21ec0c34f5919fc1956266ecb9cf9b52077e22921f1dfe616eefb9f0fbd done
+#8 exporting attestation manifest sha256:3402fa02e4d4dd7960e3bcb159ccc7e77aecbc0e76f3a866176ef2d57e3911c6 done
+#8 exporting manifest list sha256:82fb314224ea7be9e8e3a077926af24ad98c4b5268b746081bf8007649e28ea4 done
+#8 naming to docker.io/library/hello-python:1.0 done
+#8 unpacking to docker.io/library/hello-python:1.0 done
+#8 DONE 0.0s
+--- The new image
+IMAGE              ID             DISK USAGE   CONTENT SIZE   EXTRA
+hello-python:1.0   82fb314224ea        211MB           45MB        
+--- Settings that came from WORKDIR and CMD
+WorkingDir: /app
+Cmd: ["python","hello.py"]
+--- Run it (output)
+Hello from my first Docker image!
+Python version: 3.12.9
+Running on: Linux aarch64
+Working directory: /app
+Files here: ['hello.py']
+Time inside the container: 2026-12-08 04:53:26
+--- CMD is only a default: replace it for one run
+CMD replaced from the command line

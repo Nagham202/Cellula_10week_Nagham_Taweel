@@ -1,0 +1,18 @@
+--- Run a container with a memory limit (256m) and a CPU limit (0.5 of one CPU)
+c67b09e6b0b6f54aa9ea7167112a9e43d0d24f4f8939009cf046a57d61f14b95
+Holding 100 MB and running a busy loop
+--- Confirm the configured limits
+Memory limit: 268435456 bytes
+NanoCpus: 500000000 (1,000,000,000 = 1 CPU)
+--- Resource usage with docker stats
+NAME             CPU %     MEM USAGE / LIMIT   MEM %
+limited-worker   50.15%    105.7MiB / 256MiB   41.28%
+NAME             CPU %     MEM USAGE / LIMIT   MEM %
+limited-worker   49.68%    105.7MiB / 256MiB   41.28%
+NAME             CPU %     MEM USAGE / LIMIT   MEM %
+limited-worker   49.63%    105.6MiB / 256MiB   41.26%
+--- Stop the container
+limited-worker
+limited-worker
+--- Extra: try to use 400 MB with a 256 MB limit
+Exit code: 137, OOMKilled: true

@@ -1,0 +1,14 @@
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+.git/
+.gitignore
+*.tmp
+*.log
+.env
+*.pem
+*.key
+Dockerfile
+.dockerignore

@@ -1,0 +1,22 @@
+name: compose-demo
+
+services:
+  web:
+    build: .
+    image: compose-demo-web:1.0
+    ports:
+      - "8093:8000"
+    environment:
+      REDIS_HOST: redis
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+  redis:
+    image: redis:7.4-alpine
+    volumes:
+      # keeps the visit counter even if the redis container is recreated
+      - redis-data:/data
+
+volumes:
+  redis-data:

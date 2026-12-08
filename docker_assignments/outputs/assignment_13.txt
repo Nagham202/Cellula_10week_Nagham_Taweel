@@ -1,0 +1,39 @@
+--- Create a user-defined bridge network
+12c22afc6c384bbbf051eafe6c43e7ee257f06170cc85051dcd7eec48f645d8f
+NETWORK ID     NAME      DRIVER    SCOPE
+12c22afc6c38   lab-net   bridge    local
+--- Run the web server on the network (no host port)
+6b5216ff7604d991ef64093d023815713b7ecee447d8097c71fa20ab5300ab1a
+Name: web-server  Ports: 80/tcp  Networks: lab-net
+--- From the client container: look up the server's name
+Unable to find image 'alpine:3.21' locally
+3.21: Pulling from library/alpine
+26089ff12bb1: Pulling fs layer
+40a5ef3f0b2d: Download complete
+26089ff12bb1: Download complete
+5c0fef94180a: Download complete
+26089ff12bb1: Pull complete
+Digest: sha256:bc21487101ae47172509130ee1092cc273a831968d64b617776d1f69c81e42ab
+Status: Downloaded newer image for alpine:3.21
+Server:		127.0.0.11
+Address:	127.0.0.11:53
+
+Non-authoritative answer:
+Name:	web-server
+Address: 172.18.0.2
+
+Non-authoritative answer:
+
+--- From the client container: request http://web-server (by name, port 80)
+<title>Welcome to nginx!</title>
+--- Both containers on the network (inspect, while a client is running)
+web-server: 172.18.0.2/16
+web-client: 172.18.0.3/16
+
+--- From my Mac: the server is not reachable, because no port was published
+Not reachable from the host, as expected
+--- For comparison: a client on the DEFAULT bridge network cannot find it
+wget: bad address 'web-server'
+--- Clean up
+web-server
+lab-net

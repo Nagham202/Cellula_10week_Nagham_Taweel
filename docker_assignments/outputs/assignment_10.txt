@@ -1,0 +1,94 @@
+--- Pull two tags of the official Python image
+3.12.9-slim: Pulling from library/python
+Digest: sha256:48a11b7ba705fd53bf15248d1f94d36c39549903c5d59edcfa2f3f84126e7b44
+Status: Image is up to date for python:3.12.9-slim
+docker.io/library/python:3.12.9-slim
+3.12.9-alpine: Pulling from library/python
+Digest: sha256:28b8a72c4e0704dd2048b79830e692e94ac2d43d30c914d54def6abf74448a4e
+Status: Image is up to date for python:3.12.9-alpine
+docker.io/library/python:3.12.9-alpine
+--- Both images locally
+IMAGE                  ID             DISK USAGE   CONTENT SIZE   EXTRA
+python:3.12.9-alpine   28b8a72c4e07       78.6MB         18.8MB        
+python:3.12.9-slim     48a11b7ba705        214MB         47.5MB        
+--- Compare image details
+[python:3.12.9-slim]
+  ID: sha256:48a11b7ba705fd53bf15248d1f94d36c39549903c5d59edcfa2f3f84126e7b44
+  Created: 2025-02-04T21:54:55Z
+  Platform: linux/arm64
+  Size: 211454763 bytes
+  Layers: 4
+  Default command: ["python3"]
+  PYTHON_VERSION=3.12.9
+  OS: "Debian GNU/Linux 12 (bookworm)"
+[python:3.12.9-alpine]
+  ID: sha256:28b8a72c4e0704dd2048b79830e692e94ac2d43d30c914d54def6abf74448a4e
+  Created: 2025-02-04T21:54:55Z
+  Platform: linux/arm64
+  Size: 77972112 bytes
+  Layers: 4
+  Default command: ["python3"]
+  PYTHON_VERSION=3.12.9
+  OS: "Alpine Linux v3.21"
+--- My Dockerfile uses a specific tag, not latest
+FROM python:3.12.9-alpine
+
+WORKDIR /app
+COPY version.py .
+CMD ["python", "version.py"]
+--- Build my image with a version tag
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 124B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12.9-alpine
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 32B done
+#4 DONE 0.0s
+
+#5 [1/3] FROM docker.io/library/python:3.12.9-alpine@sha256:28b8a72c4e0704dd2048b79830e692e94ac2d43d30c914d54def6abf74448a4e
+#5 resolve docker.io/library/python:3.12.9-alpine@sha256:28b8a72c4e0704dd2048b79830e692e94ac2d43d30c914d54def6abf74448a4e done
+#5 DONE 0.0s
+
+#6 [2/3] WORKDIR /app
+#6 CACHED
+
+#7 [3/3] COPY version.py .
+#7 CACHED
+
+#8 exporting to image
+#8 exporting layers done
+#8 exporting manifest sha256:58203efda3a7c918598281bb66126b9cb8dd125d59f812b8a864230664cb3340 done
+#8 exporting config sha256:7c61c53c6996feb2bfe9bc07f81563916c54672f170ce8bf2e1872c1b5268fa3 done
+#8 exporting attestation manifest sha256:582422793bdbe41f857529dd166600b6c94971746677cfa2746741ddf0cf7482 done
+#8 exporting manifest list sha256:a3de0ef574c365068847a3f12c07651e4565bbd9717a829a64375a7021b31f99 done
+#8 naming to docker.io/library/python-tags-demo:1.0.0 done
+#8 unpacking to docker.io/library/python-tags-demo:1.0.0 done
+#8 DONE 0.0s
+--- Run it
+Image built from a pinned base: python:3.12.9-alpine
+Python version: 3.12.9
+Base OS: Alpine Linux v3.21
+--- Record its tag
+IMAGE                    ID             DISK USAGE   CONTENT SIZE   EXTRA
+python-tags-demo:1.0.0   a3de0ef574c3         78MB         18.2MB        
+RepoTags: ["python-tags-demo:1.0.0"]
+--- Add a second tag to the same image
+IMAGE                     ID             DISK USAGE   CONTENT SIZE   EXTRA
+python-tags-demo:1.0.0    a3de0ef574c3         78MB         18.2MB        
+python-tags-demo:latest   a3de0ef574c3         78MB         18.2MB        
+Same image ID for both tags:
+  1.0.0  -> sha256:a3de0ef574c365068847a3f12c07651e4565bbd9717a829a64375a7021b31f99
+  latest -> sha256:a3de0ef574c365068847a3f12c07651e4565bbd9717a829a64375a7021b31f99
+--- Clean up the extra tag (the image stays, it still has 1.0.0)
+Untagged: python-tags-demo:latest
+IMAGE                    ID             DISK USAGE   CONTENT SIZE   EXTRA
+python-tags-demo:1.0.0   a3de0ef574c3         78MB         18.2MB        

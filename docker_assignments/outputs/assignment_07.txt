@@ -1,0 +1,39 @@
+--- Create a named volume
+lab-data
+DRIVER    VOLUME NAME
+local     lab-data
+--- Inspect the volume
+[
+    {
+        "CreatedAt": "2026-12-07T20:23:18Z",
+        "Driver": "local",
+        "Labels": null,
+        "Mountpoint": "/var/lib/docker/volumes/lab-data/_data",
+        "Name": "lab-data",
+        "Options": null,
+        "Scope": "local"
+    }
+]
+--- Container 1: mount the volume at /data and write a file
+total 4
+-rw-r--r-- 1 root root 53 Dec  7 20:23 note.txt
+Saved by container 1 at Mon Dec  7 20:23:18 UTC 2026
+--- Which volume is mounted where in container 1
+Type: volume, Volume: lab-data, Mounted at: /data
+
+--- Remove container 1
+volume-writer
+Container 1 is gone
+--- The volume still exists
+DRIVER    VOLUME NAME
+local     lab-data
+--- Container 2: a new container using the same volume
+I am container f648127681a6
+total 4
+-rw-r--r-- 1 root root 53 Dec  7 20:23 note.txt
+Saved by container 1 at Mon Dec  7 20:23:18 UTC 2026
+--- For comparison: a container WITHOUT the volume does not have the file
+ls: cannot access '/data': No such file or directory
+--- Clean up (containers first, then the volume)
+volume-reader
+lab-data

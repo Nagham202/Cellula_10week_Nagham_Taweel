@@ -1,0 +1,68 @@
+--- create
+7adced2e90c3cc98179d2c13a10d1fba97a4aeb3b71901857cc42fbe9e89e6fb
+Status: Created
+--- start, run basic Linux commands inside, then exit
+whoami: root
+hostname: 7adced2e90c3
+pwd: /
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+Kernel: 7.0.14-linuxkit
+bin
+boot
+dev
+etc
+home
+lib
+media
+mnt
+opt
+proc
+root
+run
+sbin
+srv
+sys
+tmp
+usr
+var
+created inside the container
+--- Status after exit
+Status: Exited (0) Less than a second ago
+--- restart
+ubuntu-lifecycle
+Status: Up 1 second
+--- exec: the file made before exit is still there
+created inside the container
+total 4
+-rw-r--r-- 1 root root 29 Dec  7 19:57 note.txt
+--- logs
+whoami: root
+hostname: 7adced2e90c3
+pwd: /
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+Kernel: 7.0.14-linuxkit
+bin
+boot
+dev
+etc
+home
+lib
+media
+mnt
+opt
+proc
+root
+run
+sbin
+srv
+sys
+tmp
+usr
+var
+created inside the container
+--- stop
+ubuntu-lifecycle
+Status: Exited (137) Less than a second ago
+--- rm
+ubuntu-lifecycle
+Container removed

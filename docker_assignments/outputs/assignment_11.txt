@@ -1,0 +1,104 @@
+--- Files
+total 24
+-rw-r--r--@ 1 nagham  staff  230 Dec  8 06:53 Dockerfile
+-rw-r--r--@ 1 nagham  staff  932 Dec  8 06:53 app.py
+-rw-r--r--@ 1 nagham  staff   17 Dec  7 22:31 requirements.txt
+[requirements.txt]
+tabulate==0.10.0
+[Dockerfile]
+FROM python:3.12.9-slim
+
+WORKDIR /app
+
+# requirements first, so pip install stays cached when only app.py changes
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY app.py .
+
+CMD ["python", "app.py"]
+--- On the host: is tabulate installed?
+ModuleNotFoundError: No module named 'tabulate'
+--- On the host: can the app run?
+ModuleNotFoundError: No module named 'tabulate'
+--- Build the image
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 269B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12.9-slim
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 1.00kB done
+#4 DONE 0.0s
+
+#5 [1/5] FROM docker.io/library/python:3.12.9-slim@sha256:48a11b7ba705fd53bf15248d1f94d36c39549903c5d59edcfa2f3f84126e7b44
+#5 resolve docker.io/library/python:3.12.9-slim@sha256:48a11b7ba705fd53bf15248d1f94d36c39549903c5d59edcfa2f3f84126e7b44 done
+#5 DONE 0.0s
+
+#6 [2/5] WORKDIR /app
+#6 CACHED
+
+#7 [3/5] COPY requirements.txt .
+#7 CACHED
+
+#8 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#8 CACHED
+
+#9 [5/5] COPY app.py .
+#9 DONE 0.0s
+
+#10 exporting to image
+#10 exporting layers 0.0s done
+#10 exporting manifest sha256:c18719c9a3cf4bc735928fee10a5cf6f02f236f6f31f1a5136e64985b972ee85 done
+#10 exporting config sha256:bec848b927c0bcc66ecc2e36aa6d10acda9b17621a394d9e657944809367a80c done
+#10 exporting attestation manifest sha256:81f44b40938ceb7ce1ac14e54847de243c52c36dca63bd48285e7af4f8b3147f done
+#10 exporting manifest list sha256:85c71f44b72106843b251143101b823335c0df94f821edc4b3804e765b9ced1d done
+#10 naming to docker.io/library/mortgage-calculator:1.0 done
+#10 unpacking to docker.io/library/mortgage-calculator:1.0 0.1s done
+#10 DONE 0.2s
+IMAGE                     ID             DISK USAGE   CONTENT SIZE   EXTRA
+mortgage-calculator:1.0   85c71f44b721        225MB         48.4MB        
+--- Run it in a container
+Mortgage on $500,000 at 6.5% per year
+
+|   Years | Monthly payment   | Total paid   | Total interest   |
+|---------|-------------------|--------------|------------------|
+|      10 | $5,677.40         | $681,288     | $181,288         |
+|      15 | $4,355.54         | $783,997     | $283,997         |
+|      20 | $3,727.87         | $894,688     | $394,688         |
+|      30 | $3,160.34         | $1,137,722   | $637,722         |
+--- Run it with different settings (environment variables)
+Mortgage on $750,000 at 5.0% per year
+
+|   Years | Monthly payment   | Total paid   | Total interest   |
+|---------|-------------------|--------------|------------------|
+|      10 | $7,954.91         | $954,590     | $204,590         |
+|      15 | $5,930.95         | $1,067,571   | $317,571         |
+|      20 | $4,949.67         | $1,187,920   | $437,920         |
+|      30 | $4,026.16         | $1,449,418   | $699,418         |
+--- The dependency exists only inside the image
+tabulate 0.10.0 is installed inside the container
+--- Rebuild after changing only app.py: the pip install layer is CACHED, only COPY app.py runs again
+#1 DONE 0.0s
+#2 DONE 0.0s
+#3 DONE 0.0s
+#4 DONE 0.0s
+#5 [1/5] FROM docker.io/library/python:3.12.9-slim@sha256:48a11b7ba705fd53bf15248d1f94d36c39549903c5d59edcfa2f3f84126e7b44
+#5 DONE 0.0s
+#6 [2/5] WORKDIR /app
+#6 CACHED
+#7 [3/5] COPY requirements.txt .
+#7 CACHED
+#8 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#8 CACHED
+#9 [5/5] COPY app.py .
+#9 DONE 0.0s
+#10 DONE 0.1s

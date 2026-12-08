@@ -1,0 +1,7 @@
+# only what the API needs. scikit-learn has to stay at 1.9.1 because the model was saved with it
+pandas==3.1.1
+numpy==2.5.5
+scikit-learn==1.9.1
+pyyaml==6.0.4
+fastapi==0.165.2
+uvicorn==0.56.0

@@ -1,0 +1,98 @@
+--- compose.yaml
+name: compose-demo
+
+services:
+  web:
+    build: .
+    image: compose-demo-web:1.0
+    ports:
+      - "8093:8000"
+    environment:
+      REDIS_HOST: redis
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+  redis:
+    image: redis:7.4-alpine
+    volumes:
+      # keeps the visit counter even if the redis container is recreated
+      - redis-data:/data
+
+volumes:
+  redis-data:
+--- Build and start in detached mode
+ Image compose-demo-web:1.0 Building 
+ Image compose-demo-web:1.0 Built 
+ Network compose-demo_default Creating 
+ Network compose-demo_default Creating 
+ Volume compose-demo_redis-data Creating 
+ Volume compose-demo_redis-data Creating 
+ Volume compose-demo_redis-data Created 
+ Volume compose-demo_redis-data Created 
+ Network compose-demo_default Created 
+ Network compose-demo_default Created 
+ Container compose-demo-redis-1 Creating 
+ Container compose-demo-redis-1 Created 
+ Container compose-demo-web-1 Creating 
+ Container compose-demo-web-1 Created 
+ Container compose-demo-redis-1 Starting 
+ Container compose-demo-redis-1 Started 
+ Container compose-demo-web-1 Starting 
+ Container compose-demo-web-1 Started 
+--- Status
+NAME                   IMAGE                  COMMAND                  SERVICE   CREATED         STATUS         PORTS
+compose-demo-redis-1   redis:7.4-alpine       "docker-entrypoint.s…"   redis     4 seconds ago   Up 3 seconds   6379/tcp
+compose-demo-web-1     compose-demo-web:1.0   "uvicorn app:app --h…"   web       4 seconds ago   Up 3 seconds   0.0.0.0:8093->8000/tcp, [::]:8093->8000/tcp
+--- Use the app on http://localhost:8093 (3 requests)
+{"message":"Hello from a Python web app started with Docker Compose","visits":1,"served_by_container":"837be1fb0215"}
+{"message":"Hello from a Python web app started with Docker Compose","visits":2,"served_by_container":"837be1fb0215"}
+{"message":"Hello from a Python web app started with Docker Compose","visits":3,"served_by_container":"837be1fb0215"}
+{"status":"ok","redis_connected":true}
+--- What Compose created for me
+Network: compose-demo_default
+Volume: compose-demo_redis-data
+--- Logs (all services)
+redis-1  | 1:C 08 Dec 2026 04:53:37.980 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+web-1    | INFO:     Started server process [1]
+web-1    | INFO:     Waiting for application startup.
+web-1    | INFO:     Application startup complete.
+redis-1  | 1:C 08 Dec 2026 04:53:37.980 * Redis version=7.4.12, bits=64, commit=00000000, modified=0, pid=1, just started
+redis-1  | 1:C 08 Dec 2026 04:53:37.980 # Warning: no config file specified, using the default config. In order to specify a config file use redis-server /path/to/redis.conf
+redis-1  | 1:M 08 Dec 2026 04:53:37.981 * monotonic clock: POSIX clock_gettime
+redis-1  | 1:M 08 Dec 2026 04:53:37.981 * Running mode=standalone, port=6379.
+redis-1  | 1:M 08 Dec 2026 04:53:37.982 * Server initialized
+redis-1  | 1:M 08 Dec 2026 04:53:37.982 * Ready to accept connections tcp
+web-1    | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+web-1    | INFO:     192.168.65.1:19459 - "GET / HTTP/1.1" 200 OK
+web-1    | INFO:     192.168.65.1:48916 - "GET / HTTP/1.1" 200 OK
+web-1    | INFO:     192.168.65.1:53202 - "GET / HTTP/1.1" 200 OK
+web-1    | INFO:     192.168.65.1:54644 - "GET /health HTTP/1.1" 200 OK
+--- Stop the services (containers are kept)
+ Container compose-demo-web-1 Stopping 
+ Container compose-demo-web-1 Stopped 
+ Container compose-demo-redis-1 Stopping 
+ Container compose-demo-redis-1 Stopped 
+NAME                   IMAGE                  COMMAND                  SERVICE   CREATED         STATUS                              PORTS
+compose-demo-redis-1   redis:7.4-alpine       "docker-entrypoint.s…"   redis     4 seconds ago   Exited (0) Less than a second ago   
+compose-demo-web-1     compose-demo-web:1.0   "uvicorn app:app --h…"   web       4 seconds ago   Exited (0) Less than a second ago   
+--- Start again: the visit counter continues (data is in the volume)
+ Container compose-demo-redis-1 Starting 
+ Container compose-demo-redis-1 Started 
+ Container compose-demo-web-1 Starting 
+ Container compose-demo-web-1 Started 
+{"message":"Hello from a Python web app started with Docker Compose","visits":4,"served_by_container":"837be1fb0215"}
+--- Remove everything
+ Container compose-demo-web-1 Stopping 
+ Container compose-demo-web-1 Stopped 
+ Container compose-demo-web-1 Removing 
+ Container compose-demo-web-1 Removed 
+ Container compose-demo-redis-1 Stopping 
+ Container compose-demo-redis-1 Stopped 
+ Container compose-demo-redis-1 Removing 
+ Container compose-demo-redis-1 Removed 
+ Volume compose-demo_redis-data Removing 
+ Network compose-demo_default Removing 
+ Volume compose-demo_redis-data Removed 
+ Network compose-demo_default Removed 
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS

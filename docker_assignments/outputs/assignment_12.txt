@@ -1,0 +1,72 @@
+--- Add the files a real project folder usually has
+Size of each item in the folder:
+ 12M	workspace/a12_app/.venv
+6.8M	workspace/a12_app/.git
+4.0K	workspace/a12_app/__pycache__
+4.0K	workspace/a12_app/.env
+4.0K	workspace/a12_app/debug.log
+4.0K	workspace/a12_app/notes.tmp
+4.0K	workspace/a12_app/app.py
+
+=== BUILD 1: without .dockerignore ===
+Build context sent to Docker: 1840 files,  24M
+Built mortgage-calculator:no-ignore
+--- Files inside the image
+.env
+.git
+.venv
+Dockerfile
+__pycache__
+app.py
+debug.log
+notes.tmp
+requirements.txt
+Total size of /app: 17M
+--- The secret got into the image:
+API_KEY=FAKE-secret-for-this-demo-12345
+--- Add .dockerignore
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+.git/
+.gitignore
+*.tmp
+*.log
+.env
+*.pem
+*.key
+Dockerfile
+.dockerignore
+
+=== BUILD 2: with .dockerignore ===
+Build context sent to Docker: 2 files, 8.0K
+Built mortgage-calculator:with-ignore
+--- Files inside the image
+app.py
+requirements.txt
+Total size of /app: 12K
+--- The secret is NOT in the image:
+cat: /app/.env: No such file or directory
+--- The app still works
+Mortgage on $500,000 at 6.5% per year
+
+|   Years | Monthly payment   | Total paid   | Total interest   |
+|---------|-------------------|--------------|------------------|
+|      10 | $5,677.40         | $681,288     | $181,288         |
+|      15 | $4,355.54         | $783,997     | $283,997         |
+|      20 | $3,727.87         | $894,688     | $394,688         |
+|      30 | $3,160.34         | $1,137,722   | $637,722         |
+--- Image sizes
+REPOSITORY:TAG                    SIZE
+mortgage-calculator:with-ignore   225MB
+mortgage-calculator:no-ignore     251MB
+mortgage-calculator:1.0           225MB
+--- Clean up the demo images
+Removed
+--- Folder after cleaning up the demo files
+.dockerignore
+Dockerfile
+app.py
+requirements.txt
